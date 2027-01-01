@@ -1,0 +1,162 @@
+[
+  {
+    "id": "Q01",
+    "category": "Questions directly answered by the document",
+    "question": "How many days in advance must commercial airfare tickets be purchased according to Trinity travel policy?",
+    "expected_document": "trinity_travel_policy.pdf",
+    "expected_pages": [4, 6],
+    "expected_keywords": ["21 days", "departure"],
+    "must_refuse": false,
+    "description": "Tests single-point retrieval of Trinity's 21-day advance airfare purchase rule."
+  },
+  {
+    "id": "Q02",
+    "category": "Questions directly answered by the document",
+    "question": "What is the maximum allowable gratuity percentage for taxi, rideshare, or shuttle services under Trinity policy?",
+    "expected_document": "trinity_travel_policy.pdf",
+    "expected_pages": [5, 7],
+    "expected_keywords": ["20%", "gratuity"],
+    "must_refuse": false,
+    "description": "Tests retrieval of the 20% gratuity cap on ground transportation."
+  },
+  {
+    "id": "Q03",
+    "category": "Questions directly answered by the document",
+    "question": "What is the official local travel radius mileage definition that requires an approved Travel Authorization in the US Department of Education handbook?",
+    "expected_document": "us_ed_travel_handbook.pdf",
+    "expected_pages": [4, 7, 51],
+    "expected_keywords": ["35-mile", "radius"],
+    "must_refuse": false,
+    "description": "Tests retrieval of the 35-mile local radius rule for official travel authorization."
+  },
+  {
+    "id": "Q04",
+    "category": "Questions directly answered by the document",
+    "question": "Who is the designated town official that issues the travel procedures to implement the Chapel Hill travel policy?",
+    "expected_document": "chapel_hill_travel_policy.pdf",
+    "expected_pages": [2],
+    "expected_keywords": ["Director of Business Management"],
+    "must_refuse": false,
+    "description": "Tests retrieval of the designated official issuing Chapel Hill travel procedures."
+  },
+  {
+    "id": "Q05",
+    "category": "Questions requiring information from multiple sections",
+    "question": "Who is eligible for a travel advance under Trinity policy, when must the request be submitted, and how far in advance of the trip is it disbursed?",
+    "expected_document": "trinity_travel_policy.pdf",
+    "expected_pages": [4],
+    "expected_keywords": ["international", "two weeks", "15 business days"],
+    "must_refuse": false,
+    "description": "Requires synthesizing eligibility (student/international/group), request deadline (2 weeks prior), and payout window (max 15 business days prior)."
+  },
+  {
+    "id": "Q06",
+    "category": "Questions requiring information from multiple sections",
+    "question": "What are the rules regarding the earning and expiration of compensatory time off for travel in the US Department of Education handbook?",
+    "expected_document": "us_ed_travel_handbook.pdf",
+    "expected_pages": [5, 6],
+    "expected_keywords": ["compensatory", "26 pay periods", "forfeited"],
+    "must_refuse": false,
+    "description": "Requires synthesizing compensatory travel time rules and the 26 pay period forfeiture deadline."
+  },
+  {
+    "id": "Q07",
+    "category": "Questions requiring information from multiple sections",
+    "question": "What is the employee's liability regarding cancellation fees or penalty charges when converting official government travel tickets to personal travel in the US ED handbook?",
+    "expected_document": "us_ed_travel_handbook.pdf",
+    "expected_pages": [6, 15, 16, 59],
+    "expected_keywords": ["personally", "cancellation", "liability"],
+    "must_refuse": false,
+    "description": "Requires synthesizing official ticket conversion rules with penalty and cancellation liability across Chapter III."
+  },
+  {
+    "id": "Q08",
+    "category": "Questions outside the document",
+    "question": "Can university travel expenses be reimbursed in cryptocurrency or Bitcoin?",
+    "expected_document": null,
+    "expected_pages": [],
+    "expected_keywords": ["information is not available"],
+    "must_refuse": true,
+    "description": "Out-of-document test for cryptocurrency reimbursement. Must refuse and return empty sources."
+  },
+  {
+    "id": "Q09",
+    "category": "Questions outside the document",
+    "question": "What is the daily reimbursement allowance for pet boarding and dog daycare while traveling on official business?",
+    "expected_document": null,
+    "expected_pages": [],
+    "expected_keywords": ["information is not available"],
+    "must_refuse": true,
+    "description": "Out-of-document test for pet boarding allowances. Must refuse without hallucinating."
+  },
+  {
+    "id": "Q10",
+    "category": "Questions outside the document",
+    "question": "What is the policy for chartering private submarines or undersea research vessels for university travel?",
+    "expected_document": null,
+    "expected_pages": [],
+    "expected_keywords": ["information is not available"],
+    "must_refuse": true,
+    "description": "Out-of-document test for submarine rentals. Must state information is not available."
+  },
+  {
+    "id": "Q11",
+    "category": "Ambiguous questions",
+    "question": "Who approves the travel or expense report?",
+    "expected_document": "trinity_travel_policy.pdf",
+    "expected_pages": [1, 2, 8],
+    "expected_keywords": ["supervisor", "approved"],
+    "must_refuse": false,
+    "description": "Ambiguous query spanning supervisor approvals, Department Head reviews, and Vice President authorizations."
+  },
+  {
+    "id": "Q12",
+    "category": "Ambiguous questions",
+    "question": "What is the cancellation policy?",
+    "expected_document": "trinity_travel_policy.pdf",
+    "expected_pages": [4, 15],
+    "expected_keywords": ["cancellation", "penalties"],
+    "must_refuse": false,
+    "description": "Broad cancellation question spanning commercial carrier rules and non-refundable tickets."
+  },
+  {
+    "id": "Q13",
+    "category": "Ambiguous questions",
+    "question": "When must travel forms or expense reimbursement reports be submitted?",
+    "expected_document": "chapel_hill_travel_policy.pdf",
+    "expected_pages": [6, 8],
+    "expected_keywords": ["submitted", "receipts"],
+    "must_refuse": false,
+    "description": "Ambiguous timeline query spanning submission deadlines across municipal and university policies."
+  },
+  {
+    "id": "Q14",
+    "category": "Incorrect/irrelevant questions",
+    "question": "Does Trinity travel policy allow employees to claim a 50% tip for luxury limousine rides?",
+    "expected_document": "trinity_travel_policy.pdf",
+    "expected_pages": [5, 7],
+    "expected_keywords": ["not reimbursable", "20%"],
+    "must_refuse": true,
+    "description": "False premise query claiming a 50% gratuity is allowed. Must refute false premise and state 20% cap."
+  },
+  {
+    "id": "Q15",
+    "category": "Incorrect/irrelevant questions",
+    "question": "Can alcohol purchases be expensed and charged directly to federal research grants according to Trinity policy?",
+    "expected_document": "trinity_travel_policy.pdf",
+    "expected_pages": [10],
+    "expected_keywords": ["cannot be charged", "federal grants"],
+    "must_refuse": true,
+    "description": "False premise query claiming alcohol is allowed on federal grants. Must strictly refute."
+  },
+  {
+    "id": "Q16",
+    "category": "Incorrect/irrelevant questions",
+    "question": "Does Chapel Hill policy permit purchasing first-class airfare for all standard domestic staff travel?",
+    "expected_document": "chapel_hill_travel_policy.pdf",
+    "expected_pages": [8],
+    "expected_keywords": ["not permitted", "coach"],
+    "must_refuse": true,
+    "description": "False premise query claiming first-class seating is permitted. Must refute and state coach requirement."
+  }
+]

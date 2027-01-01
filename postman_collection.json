@@ -1,0 +1,237 @@
+{
+  "info": {
+    "_postman_id": "c1f7b76e-3982-4e4b-97e3-docqa-assistant",
+    "name": "Document Q&A Assistant API (GenAI + RAG)",
+    "description": "Postman Collection for testing the Document Q&A Assistant API.\nIncludes requests for /health, /documents/upload, /documents, and /ask across various query types.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8005",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Checks system health, total indexed ChromaDB vectors, and Ollama connection status."
+          },
+          "response": []
+        },
+        {
+          "name": "API Root Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            },
+            "description": "Returns top-level API metadata and documentation URLs."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Documents",
+      "item": [
+        {
+          "name": "List Ingested Documents",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/documents",
+              "host": ["{{baseUrl}}"],
+              "path": ["documents"]
+            },
+            "description": "Retrieves the list of all uploaded and indexed documents with their IDs, page counts, and chunk counts."
+          },
+          "response": []
+        },
+        {
+          "name": "Upload PDF Document",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "data/sample_pdfs/trinity_travel_policy.pdf",
+                  "description": "Select a PDF file to upload and index"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/documents/upload",
+              "host": ["{{baseUrl}}"],
+              "path": ["documents", "upload"]
+            },
+            "description": "Uploads and indexes a new PDF document through Steps 2 through 7."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Q&A (RAG)",
+      "item": [
+        {
+          "name": "Ask Question - Direct Answer (Airfare Booking)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"How many days in advance must commercial airfare be booked according to Trinity travel policy?\",\n  \"top_k\": 5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ask",
+              "host": ["{{baseUrl}}"],
+              "path": ["ask"]
+            },
+            "description": "Direct question about Trinity's 21-day airfare booking requirement."
+          },
+          "response": []
+        },
+        {
+          "name": "Ask Question - Direct Answer (Ride Gratuity Cap)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"What is the maximum allowable gratuity percentage for taxi, rideshare, or shuttle services?\",\n  \"top_k\": 5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ask",
+              "host": ["{{baseUrl}}"],
+              "path": ["ask"]
+            },
+            "description": "Direct question about the 20% gratuity limit."
+          },
+          "response": []
+        },
+        {
+          "name": "Ask Question - Local Travel Radius (US ED)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"What is the official local travel radius mileage definition that requires a Travel Authorization in the US Department of Education handbook?\",\n  \"top_k\": 5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ask",
+              "host": ["{{baseUrl}}"],
+              "path": ["ask"]
+            },
+            "description": "Direct question about the 35-mile travel radius definition."
+          },
+          "response": []
+        },
+        {
+          "name": "Ask Question - Multi-Section Synthesis (Travel Advances)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Who is eligible for a travel advance, when must the request be submitted, and how far in advance of the trip is it disbursed?\",\n  \"top_k\": 5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ask",
+              "host": ["{{baseUrl}}"],
+              "path": ["ask"]
+            },
+            "description": "Multi-section question testing eligibility, submission timeline, and payout rules."
+          },
+          "response": []
+        },
+        {
+          "name": "Ask Question - Outside Document (Cryptocurrency)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Can travel expenses be reimbursed in cryptocurrency or Bitcoin?\",\n  \"top_k\": 5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ask",
+              "host": ["{{baseUrl}}"],
+              "path": ["ask"]
+            },
+            "description": "Question outside the document. Expects 'information is not available' and empty sources."
+          },
+          "response": []
+        },
+        {
+          "name": "Ask Question - Filtered by Document ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Who is the designated official that issues the travel policy and procedures?\",\n  \"top_k\": 5,\n  \"document_id\": \"DOC003\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ask",
+              "host": ["{{baseUrl}}"],
+              "path": ["ask"]
+            },
+            "description": "Query filtered to Chapel Hill document (DOC003) asking about the Director of Business Management."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
